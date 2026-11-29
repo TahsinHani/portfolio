@@ -18,6 +18,7 @@ Only items found in the repo are listed. Items marked **(needs confirmation)** a
 - Onest font removed (commit `2c7d5e7`)
 - SumoSum page cover (`sumosum-cover.webp`, 2240×1680) replaced with "Feature Image - SumoSum" (marketing hero above the dashboard); alt text and caption updated (2026-11-22). The project card still uses "Cover Image - SumoSum" (`sumosum.webp` / `-600`)
 - Akij Bakers "08 · Responsive design" figure replaced with the staggered four-phone mockup supplied by the owner: `akij-bakers-phones.webp` (1400×905) replaces `akij-bakers-mobile.webp` (deleted); alt text updated (2026-11-22)
+- Homepage floating button "My side project" (All About UX), above "Say hello", shown after the About section (2026-11-30)
 
 ## In progress / unfinished
 
@@ -89,3 +90,4 @@ Ground rules for every one: nothing essential hidden, a discoverable hint, reduc
 | 2026-11-22 | Design Mode panel restyled: 8px corner radius, header gaps 16px kicker→title, 8px title→intro, 16px intro→divider. A Figma dark theme was tried and reverted; colours stay the light site tokens. Only `design-mode.css` changed. |
 | 2026-11-22 | Cleanup: removed the unused `us-bangla-600.webp` (the At a glance card uses the full-size image; `-600` is only for project cards) and four unused `--w` values in `home.css`. Checked every other image, font, icon, script, stylesheet, colour and front-matter field: all in use. `apex.svg` and `docomate.svg` were kept on purpose (parked until the client countries are confirmed). Computed styles on all 17 pages identical before and after. |
 | 2026-11-22 | Hid the six demo case studies (orders 10 to 15: Ledgerly, Fieldnote, Harbor, Kiosk Kitchen, Tidewater, Atlas Notes) with a new `hidden: true` front-matter flag, read in `eleventy.config.js` (hidden files are ignored: no page, not listed, not under More work). Files and images stay in the repo; delete the flag to show one again. A new case study shows as normal. Site now has 9 case study pages. Their 12 images are now unreferenced but kept. |
+| 2026-11-30 | Added a floating "My side project" button (All About UX) to the homepage, above "Say hello", shown from the end of About to the contact section (`floatProject` in `index.njk`, `float-cta.njk` / `.js`, `home.css`). A full homepage section was tried first and replaced at the owner's request. |

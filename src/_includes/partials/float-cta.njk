@@ -1,5 +1,13 @@
 {% from "components/button.njk" import button %}
-{#- Floating "Say hello" button, shown between the hero and the contact section (float-cta.js). #}
+{#- Floating buttons in the bottom-right corner (float-cta.js).
+    "Say hello" shows between the hero and the contact section.
+    A page with floatProject: { label, url } in its front matter (the homepage) gets a second button above it,
+    shown from the end of the About section to the contact section. #}
+{%- if floatProject %}
+<div class="float-cta float-cta--project" data-visible="false">
+  {{ button(floatProject.label, floatProject.url, variant="secondary", trail="arrow-up-right", compact=true, external=true) }}
+</div>
+{%- endif %}
 <div class="float-cta" data-visible="false">
   {{ button("Say hello", site.booking, icon="mail", compact=true, external=true) }}
 </div>

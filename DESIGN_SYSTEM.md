@@ -115,7 +115,7 @@ Behaviour noted in templates and scripts: the nav is a floating pill on wide scr
 | Writing card | `components/writing-card.njk` | |
 | Header pill nav | `partials/header.njk` | Active-section highlight via `data-section` |
 | Footer | `partials/footer.njk` | Copyright, "Press G" hint, Back to top |
-| Floating CTA | `partials/float-cta.njk` | "Say hello", compact button |
+| Floating CTA | `partials/float-cta.njk` | "Say hello", compact button. Homepage adds `.float-cta--project` above it: compact secondary button on a white fill (home.css only) |
 | Contact card | `partials/contact-card.njk` | Used on homepage, All work and case studies |
 | Sticky notes / polaroids / mood-board / tape | `.note`, `.pola`, `.mood` in home.css | Variants `note--yellow`, `note--blue` |
 | Story blocks | `story.css` | `cs__sec`, `st-k`, `cs__h`, `cs__p`, `st-grid` + `pcard`, `st-callout`, `st-list`, `st-stats`, `st-split`, `st-tabs`, `st-pal`, `st-note`, `st-details`, `st-credits`. `akij-insaf.njk` demonstrates all of them |

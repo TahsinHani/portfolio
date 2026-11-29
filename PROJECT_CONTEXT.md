@@ -50,6 +50,8 @@ Order set in `src/index.njk`, each section a partial in `src/_includes/partials/
 6. `glance.njk`: "At a glance", a looping row of 8 photo cards with ‹ › controls.
 7. `connect.njk`: contact area with the watercolour window ("Artistic Creations: Coming Soon").
 
+The homepage also sets `floatProject` in its front matter: a second floating button, "My side project", linking to All About UX (`https://tahsinhani.github.io/All-About-UX/`, a separate site and repo). Added 2026-11-30.
+
 Shared partials: `header.njk` (floating pill nav, mobile slide-down panel, Resume button), `footer.njk`, `float-cta.njk` ("Say hello" button), `contact-card.njk`. Components: `button.njk`, `icons.njk`, `project-card.njk` (macros `projectCard`, `projectGrid`), `writing-card.njk`.
 
 Homepage data in front matter: `featuredWork`, `glance`, `process`, `facts`, `experience`, `mapPins` (7 pins: Hawaii, USA, UK, Netherlands, South Africa, India, Bangladesh, with client logos from `assets/images/clients/`). The map SVG is `_includes/svg/world-map.svg`.
@@ -101,7 +103,7 @@ Each file is a self-contained IIFE, loaded with `<script defer>` from the partia
 | `glance.js` | Looping drift of the photo row. Pauses on hover, focus, off-screen and hidden tab. Arrows step one card. |
 | `map-clients.js` | Client logos appear on pin hover, focus or tap |
 | `contact-window.js` | Shutters on the watercolour window open on scroll into view, the arrow draws itself |
-| `float-cta.js` | Shows the floating button between the hero and the contact section |
+| `float-cta.js` | Shows "Say hello" between the hero and the contact section, and the homepage's "My side project" button from the end of About to the contact section |
 | `story.js` | Case-study tabs (arrow-key navigation), counting stats, reading progress bar, reveal-on-scroll |
 | `design-mode.js` | G opens the Design Mode panel: the page's design tokens read live from `:root` (colour, typefaces, type scale, spacing, radius, shadow); click copies the plain value (hex, px, font name, shadow); Esc / G closes. Loaded from `footer.njk`; loads `design-mode.css` on first use |
 

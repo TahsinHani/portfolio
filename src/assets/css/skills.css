@@ -244,11 +244,13 @@
   .fl:has(.fl__tile:is(:hover, :focus-visible, .is-active)) .fl__rings {
     stroke-opacity: 0.04;
   }
+  /* The pill scales with the stage but never below 12px text (the stage alone would take it down to about
+     10px at 1024px), with its height and side padding kept in proportion. */
   .fl__pill {
     top: calc(100% + 0.8cqw);
-    height: 2.222cqw;
-    padding: 0 0.833cqw;
-    font-size: 0.972cqw;
+    height: max(28px, 2.222cqw);
+    padding: 0 max(10px, 0.833cqw);
+    font-size: max(12px, 0.972cqw);
   }
   .fl__tile--tight .fl__pill {
     top: calc(100% + 0.556cqw);

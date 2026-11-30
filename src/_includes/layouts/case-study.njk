@@ -10,7 +10,7 @@ layout: layouts/base.njk
 -#}
 {% from "components/button.njk" import button %}
 {% from "components/project-card.njk" import projectGrid with context %}
-<main id="work">
+<main id="main">
   <article class="cs cs--story">
     <header class="cs__top container">
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -87,7 +87,7 @@ layout: layouts/base.njk
       <div class="section-head"><h2 id="more-h">More work</h2></div>
       {{ projectGrid(collections.caseStudies | bySlug(moreWork), class="allwork__grid cs__moregrid") }}
       <div class="work__more">
-        {{ button("See my all work", "/work/index.html" | rel, variant="secondary", trail="arrow-right") }}
+        {{ button("See all work", "/work/index.html" | rel, variant="secondary", trail="arrow-right") }}
       </div>
     </section>
   </article>

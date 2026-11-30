@@ -186,6 +186,11 @@ a {
   outline-offset: 3px;
   border-radius: 4px;
 }
+/* Sections and <main> take focus from in-page links ("Skip to content", the nav) so the next Tab continues
+   from there; they are not controls, so they show no focus ring. */
+[tabindex="-1"]:focus {
+  outline: none;
+}
 .container {
   width: 100%;
   max-width: calc(var(--container-max) + 2 * var(--page-pad));
@@ -748,7 +753,7 @@ a {
     var(--shadow);
 }
 .note--yellow {
-  background: #7180b9;
+  background: #4f5d99;
 }
 .note--blue {
   background: #36416d;
@@ -1244,6 +1249,10 @@ a {
   line-height: 1.37;
   text-decoration: none;
   display: inline-flex;
+  /* At least 24px tall to click (WCAG 2.5.8); the negative margin keeps the card layout unchanged. */
+  min-height: 24px;
+  padding-block: 4px;
+  margin-block: -4px;
 }
 .card__btn-label {
   text-decoration: underline;

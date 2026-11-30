@@ -1,5 +1,6 @@
 {
   "name": "Tahsin",
+  "author": "Tahsin Umme Hani",
   "email": "tahsin.hani@gmail.com",
   "booking": "https://calendly.com/tahsin-hani/30min",
   "resume": "/resume/Resume_Tahsin_Umme_Hani_UIUX_Designer.pdf",
@@ -7,13 +8,11 @@
   "nav": [
     { "label": "Work", "section": "work" },
     { "label": "About", "section": "about" },
-    { "label": "Writing", "section": "writing" },
+    { "label": "Articles", "section": "writing" },
     { "label": "Connect", "section": "connect", "anchor": "contact" }
   ],
   "social": [
-    { "name": "Facebook", "url": "https://www.facebook.com/profile.php?id=61595741060248" },
     { "name": "LinkedIn", "url": "https://www.linkedin.com/in/tahsin-hani/" },
-    { "name": "Instagram", "url": "https://www.instagram.com/sane_bydesign" },
     { "name": "Behance", "url": "https://www.behance.net/tahsinhani" },
     { "name": "Medium", "url": "https://medium.com/@tahsin.hani" }
   ]

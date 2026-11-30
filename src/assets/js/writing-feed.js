@@ -99,7 +99,7 @@
       '<span class="sr-only"> (opens in a new tab)</span></a></h3>' +
       (p ? '<p class="wpost__summary">' + esc(p) + "</p>" : "") +
       (tags ? '<ul class="wpost__tags" aria-label="Topics">' + tags + "</ul>" : "") +
-      '<div class="wpost__foot"><p class="wpost__read"><span>Read on Medium</span>' +
+      '<div class="wpost__foot"><p class="wpost__read"><span>Read full article</span>' +
       arrow +
       "</p></div>";
     addStats(li);

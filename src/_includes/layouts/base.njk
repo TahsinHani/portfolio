@@ -5,9 +5,12 @@
     metaTitle    <title> text
     ogTitle      social-share title (defaults to metaTitle)
     description  meta + social-share description
+    ogDescription social-share description instead of description (optional)
+    ogImage      social-share image, a full https:// URL (optional; share previews need an absolute address)
     stylesheet   "home.css" or "work.css"
     extraStyles  more stylesheets from assets/css/, e.g. ["story.css"]
     footer       true to add the site footer after <main> (the homepage places it itself)
+    personSchema true to add the schema.org Person data (who the site is about) for search engines
     floatCta     true to add the floating "Say hello" button
     floatProject { label, url } to add a second floating button above it (needs floatCta; styled in home.css)
 -#}
@@ -21,8 +24,30 @@
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/webp" href="{{ '/assets/images/avatar-96.webp' | rel }}" />
     <meta property="og:title" content="{{ ogTitle or metaTitle }}" />
-    <meta property="og:description" content="{{ description }}" />
+    <meta name="author" content="{{ site.author }}" />
+    <meta property="og:description" content="{{ ogDescription or description }}" />
     <meta property="og:type" content="website" />
+    {%- if ogImage %}
+    <meta property="og:image" content="{{ ogImage }}" />
+    {%- endif %}
+    {%- if personSchema %}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "{{ site.author }}",
+        "alternateName": "Tahsin Hani",
+        "jobTitle": "Product Designer",
+        "url": "https://tahsinhani.github.io/portfolio/",
+        "email": "mailto:{{ site.email }}",
+        "sameAs": [
+          "https://www.linkedin.com/in/tahsin-hani/",
+          "https://www.behance.net/tahsinhani",
+          "https://medium.com/@tahsin.hani"
+        ]
+      }
+    </script>
+    {%- endif %}
     <script src="{{ '/assets/js/scroll-reset.js' | rel }}"></script>
     <link rel="stylesheet" href="{{ ('/assets/css/' + stylesheet) | rel }}" />
     {%- for sheet in extraStyles %}

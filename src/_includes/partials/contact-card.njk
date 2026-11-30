@@ -1,5 +1,5 @@
 {% from "components/icons.njk" import icon, socialLink %}
-{#- Contact card ("Let's design a better product experience."), the same on every page:
+{#- Contact card ("Looking for a team with a hard product problem?"), the same on every page:
     the homepage (inside "Working across time zones"), every case study and the All work page.
     Styles: .cpanel / .cwin in home.css and work.css (keep the two in step).
 
@@ -17,11 +17,10 @@
 <div class="cpanel" id="contact">
   <div class="cpanel__intro">
     <div class="cpanel__text">
-      <{{ contactTag }} class="cpanel__title" id="contact-h">Let’s design a better product experience.</{{ contactTag }}>
+      <{{ contactTag }} class="cpanel__title" id="contact-h">Looking for a team with a hard product problem?</{{ contactTag }}>
       <p class="cpanel__sub">
-        I’m open to on-site/remote product design roles and thoughtful collaborations. If you’re working on a
-        product that needs clearer flows, stronger interfaces, or a more considered design approach,
-        I’d like to hear about it.
+        I’m open to remote and on-site product design roles, especially in AI, data and SaaS. If your
+        product is complicated, I’d like to hear about it.
       </p>
     </div>
     <div class="cpanel__aside">
@@ -41,7 +40,13 @@
   <div class="cpanel__cols">
     <div>
       <p class="cpanel__label">Email:</p>
-      <a class="cpanel__mail" href="mailto:{{ site.email }}"><span class="btn__icon">{{ icon("mail") }}</span>{{ site.email }}</a>
+      {#- The icon after the address copies it (copy-email.js shows "Copied" after the icon); the address opens a new email to it in
+          Gmail, in a new tab (a mailto: link does nothing for visitors without a mail app set up). #}
+      <div class="cpanel__email">
+        <a class="cpanel__mail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ site.email | urlencode }}" target="_blank" rel="noopener"><span class="cpanel__mail-text">{{ site.email }}</span><span class="sr-only"> (opens Gmail in a new tab)</span></a>
+        {#- #}<button class="cpanel__copy" type="button" data-copy="{{ site.email }}" aria-label="Copy email address"><span class="btn__icon">{{ icon("copy") }}</span></button>
+        {#- #}<span class="cpanel__tip" role="status" aria-live="polite"></span>
+      </div>
     </div>
     <div>
       <p class="cpanel__label">Resume:</p>
@@ -60,3 +65,4 @@
   </div>
 </div>
 <script defer src="{{ '/assets/js/contact-window.js' | rel }}"></script>
+<script defer src="{{ '/assets/js/copy-email.js' | rel }}"></script>

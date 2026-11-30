@@ -36,7 +36,7 @@
     linear-gradient(90deg, #0006 0, #0006 30%, #000 65%);
   mask-composite: intersect;
 }
-@media (width>=1024px) {
+@media (width>=64em) {
   .skills {
     margin-top: var(--space-9);
   }
@@ -214,7 +214,7 @@
 }
 
 /* Wide screens: the 1440 x 791 stage. Tile centres sit at --x / --y (percent of the stage). */
-@media (width>=1024px) {
+@media (width>=64em) {
   .fl {
     display: block;
     width: 100%;
@@ -293,5 +293,12 @@
   .fl__card,
   .fl__pill {
     transition: none;
+  }
+}
+
+/* Mobile (below 640px): titles are 32px, as in home.css */
+@media (width<40em) {
+  .fl__center .section-head h2 {
+    font-size: 2rem;
   }
 }

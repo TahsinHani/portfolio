@@ -1,6 +1,6 @@
 {% from "components/button.njk" import button %}
 {% from "components/icons.njk" import icon %}
-{#- Site header: floating pill nav, with a slide-down panel on small screens. Links come from site.json → nav.
+{#- Site header: floating pill nav, with a slide-down panel on small screens (below 640px the Resume button lives in the panel). Links come from site.json → nav.
     A link jumps to its "anchor" if it has one (e.g. Connect → the contact card), otherwise to its "section";
     "section" is also what nav.js uses to highlight the current link.
     On a case study page (/work/<slug>/), Work opens the All work page and Connect jumps to that page's own
@@ -37,6 +37,8 @@
     {%- for item in site.nav -%}
     <a class="nav__link" href="{{ navHref(item) }}" data-section="{{ item.section }}">{{ item.label }}</a>
     {%- endfor -%}
+    {#- On phones the pill's Resume button is hidden and this one, the panel's last item, replaces it. #}
+    {{ button("Resume", site.resume | rel, icon="resume", external=true) }}
   </div>
 </header>
 <script defer src="{{ '/assets/js/nav.js' | rel }}"></script>

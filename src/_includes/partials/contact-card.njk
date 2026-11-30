@@ -39,7 +39,7 @@
   </div>
   <div class="cpanel__cols">
     <div>
-      <p class="cpanel__label">Email:</p>
+      <p class="cpanel__label">Hiring a product designer? Email me:</p>
       {#- The icon after the address copies it (copy-email.js shows "Copied" after the icon); the address opens a new email to it in
           Gmail, in a new tab (a mailto: link does nothing for visitors without a mail app set up). #}
       <div class="cpanel__email">
@@ -49,13 +49,13 @@
       </div>
     </div>
     <div>
-      <p class="cpanel__label">Resume:</p>
+      <p class="cpanel__label">Download Resume:</p>
       <a class="cpanel__mail cpanel__dl" href="{{ site.resume | rel }}" target="_blank" rel="noopener">
-        {#- #}<span>Download Resume</span><span class="btn__icon">{{ icon("arrow-up-right") }}</span><span class="sr-only"> (opens in a new tab)</span>
+        {#- #}<span>Tahsin_Umme_Hani_UIUX_Designer</span><span class="btn__icon">{{ icon("arrow-up-right") }}</span><span class="sr-only"> (opens in a new tab)</span>
       {#- #}</a>
     </div>
     <div>
-      <p class="cpanel__label">I know you want to follow, so:</p>
+      <p class="cpanel__label">Follow, elsewhere:</p>
       <ul class="cpanel__social">
         {%- for link in site.social %}
         <li style="--i: {{ loop.index0 }}">{{ socialLink(link.name, link.url) }}</li>

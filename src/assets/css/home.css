@@ -71,13 +71,14 @@
   --space-7: 3rem;
   --space-8: 4rem;
   --space-9: 6rem;
-  --margin: 1rem;
+  /* Mobile and tablet: fluid page margin (~21px at 375, ~35px at 768), never inside a notch or rounded corner */
+  --margin: max(clamp(1.25rem, 0.5rem + 3.5vw, 2rem), env(safe-area-inset-left), env(safe-area-inset-right));
   --radius-lg: 24px;
   --radius-pill: 999px;
   --border-hairline: 1px solid var(--color-line);
   --shadow: 0 4px 12px #0000000a; /* Y 4, blur 12, #000000 at 4% */
   --frame: 1920px;
-  --page-pad: 1rem;
+  --page-pad: max(clamp(1.25rem, 0.5rem + 3.5vw, 3rem), env(safe-area-inset-left), env(safe-area-inset-right));
   --container-max: 1440px;
   --container-wide: 100%;
   --btn-height: 3rem;
@@ -87,14 +88,9 @@
   --dur-fast: 0.15s;
   --dur: 0.3s;
 }
-@media (width>=640px) {
+@media (width>=64em) {
   :root {
     --margin: 2rem;
-    --page-pad: 2rem;
-  }
-}
-@media (width>=1024px) {
-  :root {
     --page-pad: 3rem;
   }
 }
@@ -235,7 +231,7 @@ a {
 .section {
   padding-block: var(--space-8);
 }
-@media (width>=1024px) {
+@media (width>=64em) {
   .section {
     padding-block: var(--space-9);
   }
@@ -246,7 +242,7 @@ a {
 .home .section ~ .section {
   margin-top: clamp(120px, 10vw + 40px, 200px);
 }
-@media (width>=1024px) {
+@media (width>=64em) {
   .home .section ~ .section {
     margin-top: 200px;
   }
@@ -498,7 +494,7 @@ a {
 .nav__panel .btn {
   margin-top: var(--space-2);
 }
-@media (width>=640px) {
+@media (width>=40em) {
   .nav__body {
     display: flex;
   }
@@ -538,10 +534,10 @@ a {
   flex: none;
   display: inline-flex;
 }
-@media (width<=639.98px) {
-  .nav__resume .btn {
-    gap: 6px;
-    padding-inline: 14px;
+/* Phones: Resume moves out of the pill into the menu panel (last item, header.njk) */
+@media (width<40em) {
+  .nav__resume {
+    display: none;
   }
   .nav__brand {
     padding-right: var(--space-2);
@@ -652,6 +648,12 @@ a {
   font-size: 16px;
   font-weight: 600;
 }
+/* Phones and tablets (below 1024px): smaller eyebrow, 12px */
+@media (width<64em) {
+  .hero__role {
+    font-size: 0.75rem;
+  }
+}
 .hero__title {
   font-size: var(--text-display);
   letter-spacing: -0.035em;
@@ -685,7 +687,7 @@ a {
     transition: none;
   }
 }
-@media (width<=479px) {
+@media (width<30em) {
   .hero__actions {
     flex-direction: column;
     align-self: stretch;
@@ -694,7 +696,7 @@ a {
     width: 100%;
   }
 }
-@media (width>=768px) {
+@media (width>=48em) {
   .hero {
     min-height: max(100svh, 50vw + 100px);
   }
@@ -792,7 +794,7 @@ a {
   --r: 2deg;
   z-index: 3;
 }
-@media (width<=1023.98px) {
+@media (width<64em) {
   /* Stacked layout: the notes' text doesn't shrink with them, so the lower note grows taller than its
      1.36 ratio. Keep it in the flow (pushed down by margin instead of top) so .pola always ends below it and
      the hero's bottom spacing holds before "Product challenges I've worked on". */
@@ -843,7 +845,7 @@ a {
     0 0 0 2px var(--color-accent),
     var(--shadow);
 }
-@media (width<=1023.98px) {
+@media (width<64em) {
   .hero__inner {
     gap: var(--space-6);
   }
@@ -852,7 +854,7 @@ a {
     margin-bottom: var(--space-6);
   }
 }
-@media (width>=1024px) {
+@media (width>=64em) {
   .hero__inner {
     align-items: center;
     column-gap: var(--space-8);
@@ -1397,7 +1399,7 @@ a {
   justify-content: center;
   display: flex;
 }
-@media (width>=1024px) {
+@media (width>=64em) {
   .work__grid {
     gap: var(--space-6);
     grid-template-columns: repeat(2, 1fr);
@@ -1425,7 +1427,7 @@ a {
   list-style: none;
   display: grid;
 }
-@media (width>=1024px) {
+@media (width>=64em) {
   .writing__list {
     gap: var(--space-6);
     grid-template-columns: repeat(2, 1fr);
@@ -1766,7 +1768,7 @@ a {
   color: #fffc;
   font-size: var(--text-body-lg);
 }
-@media (width>=1024px) {
+@media (width>=64em) {
   .process__grid {
     gap: var(--space-8);
     grid-template-columns: 5fr 7fr;
@@ -1781,7 +1783,7 @@ a {
     padding: var(--space-7);
   }
 }
-@media (width>=1024px) and (prefers-reduced-motion: no-preference) {
+@media (width>=64em) and (prefers-reduced-motion: no-preference) {
   .process__stack {
     gap: 16px;
   }
@@ -1830,7 +1832,7 @@ a {
 .process__spacer {
   display: none;
 }
-@media (width>=1024px) {
+@media (width>=64em) {
   .process__spacer {
     height: 35vh;
     margin-top: -16px;
@@ -1938,7 +1940,7 @@ a {
   align-self: start;
   margin-top: 0;
 }
-@media (width>=1024px) {
+@media (width>=64em) {
   .about__grid {
     gap: var(--space-8);
     grid-template-columns: 1fr 1fr;
@@ -2049,7 +2051,7 @@ a {
   left: 0;
   transform: translate(-50%);
 }
-@media (width<=639px) {
+@media (width<40em) {
   .map__pill {
     height: 22px;
     padding-inline: 8px;
@@ -2233,7 +2235,7 @@ a {
   width: 100%;
   height: 100%;
 }
-@media (width>=768px) {
+@media (width>=48em) {
   .cpanel {
     padding: var(--space-8);
   }
@@ -2252,7 +2254,7 @@ a {
   position: relative;
   overflow: hidden;
 }
-@media (width>=1024px) {
+@media (width>=64em) {
   .finale {
     margin-top: 200px;
   }
@@ -2393,7 +2395,7 @@ a {
 #connect.section {
   padding-bottom: 36px;
 }
-@media (width>=768px) {
+@media (width>=48em) {
   .finale__bg {
     background-size: 100%;
   }
@@ -2436,12 +2438,12 @@ a {
 .cpanel {
   padding: 32px;
 }
-@media (width>=768px) {
+@media (width>=48em) {
   .cpanel {
     padding: 32px;
   }
 }
-@media (width>=768px) {
+@media (width>=48em) {
   .cpanel {
     padding: 32px;
   }
@@ -2453,11 +2455,12 @@ a {
 .cpanel__social {
   min-height: 24px;
 }
+/* Contact card padding: 16px on phones, 48px from 640px up */
 .cpanel,
 .cpanel:where(*) {
-  padding: 48px;
+  padding: 16px;
 }
-@media (width>=768px) {
+@media (width>=40em) {
   .cpanel {
     padding: 48px;
   }
@@ -2516,7 +2519,7 @@ a {
   top: calc(100% - 43.4 * var(--u));
   left: calc(-42.7 * var(--u));
 }
-@media (width>=1200px) {
+@media (width>=75em) {
   .cpanel__intro {
     gap: var(--space-5);
     grid-template-columns: repeat(3, 1fr);
@@ -2730,7 +2733,7 @@ a {
   isolation: isolate;
   position: relative;
 }
-@media (width>=1024px) {
+@media (width>=64em) {
   .glance {
     --glance-band: 200px;
   }
@@ -2763,7 +2766,7 @@ a {
   --glance-gap: 20px;
   --glance-u: clamp(180px, 19vw, 290px);
 }
-@media (width < 640px) {
+@media (width<40em) {
   .glance {
     --glance-gap: 14px;
     --glance-u: 62vw;
@@ -2991,5 +2994,29 @@ a {
   .cpanel__tip {
     transition: none;
     translate: 0 -50%;
+  }
+}
+
+/* Mobile (below 640px): every title is 32px (owner's choice, 2026-12-01). Desktop and tablet keep their own sizes. */
+@media (width<40em) {
+  .hero__title,
+  .section-head h2,
+  .work__intro h2,
+  .cpanel__title,
+  .cs__title,
+  .cs__h {
+    font-size: 2rem;
+  }
+}
+
+/* Mobile (below 640px): the email address and the resume file name have no spaces, so let them break
+   instead of pushing the contact columns past the card's edge. */
+@media (width<40em) {
+  .cpanel__cols > * {
+    min-width: 0;
+  }
+  .cpanel__mail-text,
+  .cpanel__dl span:first-child {
+    overflow-wrap: anywhere;
   }
 }

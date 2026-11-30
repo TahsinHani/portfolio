@@ -17,7 +17,7 @@
         <path d="M0,31 Q0,22 5,22 L40,22 C47,22 49,45.400 56,45.400 L95,45.400 Q100,45.400 100,50 L100,94 Q100,100 94,100 L6,100 Q0,100 0,94 Z" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.600" vector-effect="non-scaling-stroke"></path>
       </svg>
       <p class="work__flabel" aria-hidden="true"><span>Project</span><strong>Folder</strong></p>
-      <a class="work__farrow" href="{{ '/work/index.html' | rel }}" aria-label="See all work">
+      <a class="work__farrow" href="{{ '/work/index.html' | rel }}" aria-label="See All Work">
         {#- #}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>
       {#- #}</a>
     </div>
@@ -31,7 +31,7 @@
     </div>
     {{ projectGrid(collections.caseStudies | bySlug(featuredWork), class="work__grid") }}
     <div class="work__more">
-      {{ button("See all work", "/work/index.html" | rel, variant="secondary", trail="arrow-up-right") }}
+      {{ button("See All Work", "/work/index.html" | rel, variant="secondary", trail="arrow-up-right") }}
     </div>
   </div>
 </section>

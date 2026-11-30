@@ -71,14 +71,15 @@
   --space-7: 3rem;
   --space-8: 4rem;
   --space-9: 6rem;
-  --margin: 1rem;
+  /* Mobile and tablet: fluid page margin (~21px at 375, ~35px at 768), never inside a notch or rounded corner */
+  --margin: max(clamp(1.25rem, 0.5rem + 3.5vw, 2rem), env(safe-area-inset-left), env(safe-area-inset-right));
   --radius-sm: 8px;
   --radius-lg: 24px;
   --radius-pill: 999px;
   --border-hairline: 1px solid var(--color-line);
   --shadow: 0 4px 12px #0000000a; /* Y 4, blur 12, #000000 at 4% */
   --frame: 1920px;
-  --page-pad: 1rem;
+  --page-pad: max(clamp(1.25rem, 0.5rem + 3.5vw, 3rem), env(safe-area-inset-left), env(safe-area-inset-right));
   --container-max: 1440px;
   --container-wide: 100%;
   --container-text: 42.5rem;
@@ -89,14 +90,9 @@
   --dur-fast: 0.15s;
   --dur: 0.3s;
 }
-@media (width>=640px) {
+@media (width>=64em) {
   :root {
     --margin: 2rem;
-    --page-pad: 2rem;
-  }
-}
-@media (width>=1024px) {
-  :root {
     --page-pad: 3rem;
   }
 }
@@ -252,7 +248,7 @@ a {
 .section {
   padding-block: var(--space-8);
 }
-@media (width>=1024px) {
+@media (width>=64em) {
   .section {
     padding-block: var(--space-9);
   }
@@ -263,7 +259,7 @@ a {
 .home .section ~ .section {
   margin-top: clamp(120px, 10vw + 40px, 200px);
 }
-@media (width>=1024px) {
+@media (width>=64em) {
   .home .section ~ .section {
     margin-top: 200px;
   }
@@ -505,7 +501,7 @@ a {
 .nav__panel .btn {
   margin-top: var(--space-2);
 }
-@media (width>=640px) {
+@media (width>=40em) {
   .nav__body {
     display: flex;
   }
@@ -545,10 +541,10 @@ a {
   flex: none;
   display: inline-flex;
 }
-@media (width<=639.98px) {
-  .nav__resume .btn {
-    gap: 6px;
-    padding-inline: 14px;
+/* Phones: Resume moves out of the pill into the menu panel (last item, header.njk) */
+@media (width<40em) {
+  .nav__resume {
+    display: none;
   }
   .nav__brand {
     padding-right: var(--space-2);
@@ -566,7 +562,7 @@ a {
   position: relative;
   overflow: hidden;
 }
-@media (width>=768px) {
+@media (width>=48em) {
   .hero {
     min-height: max(100svh, 50vw + 100px);
   }
@@ -801,7 +797,7 @@ a {
   list-style: none;
   display: grid;
 }
-@media (width>=1024px) {
+@media (width>=64em) {
   .allwork__grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -850,13 +846,13 @@ a {
   max-width: 38rem;
   line-height: 1.5;
 }
-@media (width>=1024px) {
+@media (width>=64em) {
   .pcard {
     min-height: 22rem;
     padding: var(--space-7);
   }
 }
-@media (width>=1024px) and (prefers-reduced-motion: no-preference) {
+@media (width>=64em) and (prefers-reduced-motion: no-preference) {
   .pcard {
     top: calc(7rem + var(--k) * 1.5rem);
     box-shadow: var(--shadow);
@@ -942,7 +938,7 @@ a {
   width: 100%;
   height: 100%;
 }
-@media (width>=768px) {
+@media (width>=48em) {
   .cpanel {
     padding: var(--space-8);
   }
@@ -966,7 +962,7 @@ a {
 .finale > .section {
   margin-top: 0;
 }
-@media (width>=768px) {
+@media (width>=48em) {
   .finale__bg {
     background-size: 100%;
   }
@@ -1134,12 +1130,12 @@ a {
 .cpanel {
   padding: 32px;
 }
-@media (width>=768px) {
+@media (width>=48em) {
   .cpanel {
     padding: 32px;
   }
 }
-@media (width>=768px) {
+@media (width>=48em) {
   .cpanel {
     padding: 32px;
   }
@@ -1151,11 +1147,12 @@ a {
 .cpanel__social {
   min-height: 24px;
 }
+/* Contact card padding: 16px on phones, 48px from 640px up */
 .cpanel,
 .cpanel:where(*) {
-  padding: 48px;
+  padding: 16px;
 }
-@media (width>=768px) {
+@media (width>=40em) {
   .cpanel {
     padding: 48px;
   }
@@ -1214,7 +1211,7 @@ a {
   top: calc(100% - 43.4 * var(--u));
   left: calc(-42.7 * var(--u));
 }
-@media (width>=1200px) {
+@media (width>=75em) {
   .cpanel__intro {
     gap: var(--space-5);
     grid-template-columns: repeat(3, 1fr);
@@ -1427,7 +1424,7 @@ a {
   margin: 2px 0 0;
   font-weight: 500;
 }
-@media (width>=768px) {
+@media (width>=48em) {
   .cs__meta {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -1478,7 +1475,7 @@ a {
   font-size: var(--text-body);
   line-height: 1.6;
 }
-@media (width>=768px) {
+@media (width>=48em) {
   .cs__trio {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -1531,7 +1528,7 @@ a {
 .cs__moregrid {
   grid-template-columns: 1fr;
 }
-@media (width>=1024px) {
+@media (width>=64em) {
   .cs__moregrid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1589,5 +1586,33 @@ a {
   .cpanel__tip {
     transition: none;
     translate: 0 -50%;
+  }
+}
+
+/* Mobile (below 640px): every title is 32px (owner's choice, 2026-12-01). Desktop and tablet keep their own sizes. */
+@media (width<40em) {
+  .hero__title,
+  .section-head h2,
+  .work__intro h2,
+  .cpanel__title,
+  .cs__title,
+  .cs__h {
+    font-size: 2rem;
+  }
+  /* The All work heading sets font-size: var(--text-title) inline, so set the token on it */
+  #allwork-h {
+    --text-title: 2rem;
+  }
+}
+
+/* Mobile (below 640px): the email address and the resume file name have no spaces, so let them break
+   instead of pushing the contact columns past the card's edge. */
+@media (width<40em) {
+  .cpanel__cols > * {
+    min-width: 0;
+  }
+  .cpanel__mail-text,
+  .cpanel__dl span:first-child {
+    overflow-wrap: anywhere;
   }
 }

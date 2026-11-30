@@ -30,7 +30,7 @@
 .dmode[hidden] {
   display: none;
 }
-@media (width<640px) {
+@media (width<40em) {
   .dmode {
     top: auto;
     left: var(--space-4);

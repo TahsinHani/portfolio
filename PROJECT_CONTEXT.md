@@ -42,7 +42,7 @@ There is no 404 page, no sitemap and no `og:image` tag (only `og:title`, `og:des
 
 Order set in `src/index.njk`, each section a partial in `src/_includes/partials/home/`:
 
-1. `hero.njk`: layered illustration (sky, sun, ridge, boat, bird canvas), headline "I Craft Ideas into Experience", two buttons, two sticky notes ("Focus", "Gentle Reminder").
+1. `hero.njk`: layered illustration (sky, sun, ridge, boat, bird canvas), headline "I Shape the Unseen into the Usable", two buttons, two sticky notes ("Focus", "What I Believe").
 2. `work.njk`: "Product challenges I've worked on". Cards slide out of a folder on scroll. Featured: bloodconnect, keystone-scheduler, docomate, sumosum, akij-insaf, akij-bakers.
 3. `process.njk`: Understand, Design, Deliver (data in front matter), with an animated bird canvas.
 4. `about.njk`: dealt-out photo mood board, intro text, "Basic Information" facts, prior roles.

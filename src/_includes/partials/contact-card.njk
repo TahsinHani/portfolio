@@ -49,13 +49,13 @@
       </div>
     </div>
     <div>
-      <p class="cpanel__label">Prefer Resume?</p>
+      <p class="cpanel__label">Prefer a résumé?</p>
       <a class="cpanel__mail cpanel__dl" href="{{ site.resume | rel }}" target="_blank" rel="noopener">
-        {#- #}<span>Download Resume</span><span class="btn__icon">{{ icon("arrow-up-right") }}</span><span class="sr-only"> (opens in a new tab)</span>
+        {#- #}<span>Download résumé (PDF)</span><span class="btn__icon">{{ icon("arrow-up-right") }}</span><span class="sr-only"> (opens in a new tab)</span>
       {#- #}</a>
     </div>
     <div>
-      <p class="cpanel__label">Follow, elsewhere:</p>
+      <p class="cpanel__label">Find me elsewhere:</p>
       <ul class="cpanel__social">
         {%- for link in site.social %}
         <li style="--i: {{ loop.index0 }}">{{ socialLink(link.name, link.url) }}</li>

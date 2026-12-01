@@ -849,6 +849,29 @@ a {
     0 0 0 2px var(--color-accent),
     var(--shadow);
 }
+/* Stacked notes: whichever note is on top casts a soft shadow onto the one beneath. "What I Believe"
+   (data-i 1) sits on top by default; when "Focus" comes forward (hover, keyboard focus or tap), the
+   shadow moves to it and the note now underneath goes back to the flat shadow. */
+.pola {
+  --note-lift:
+    0 0 0 1px #2121210d,
+    0 14px 28px -8px #1c234a4d,
+    0 4px 10px -2px #1c234a26;
+}
+.pola__card[data-i="1"],
+.pola__card:is(:hover, .is-front) {
+  box-shadow: var(--note-lift);
+}
+.pola:has(.pola__card:is(:hover, :focus-visible, .is-front)) .pola__card:not(:hover, :focus-visible, .is-front) {
+  box-shadow:
+    0 0 0 1px #2121210d,
+    var(--shadow);
+}
+.pola__card:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--color-accent),
+    var(--note-lift);
+}
 @media (width<64em) {
   .hero__inner {
     gap: var(--space-6);

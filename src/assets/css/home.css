@@ -78,6 +78,10 @@
   --border-hairline: 1px solid var(--color-line);
   --shadow: 0 4px 12px #0000000a; /* Y 4, blur 12, #000000 at 4% */
   --frame: 1920px;
+  /* Tallest the hero gets. Without a cap it follows the window, so zooming out (which makes the window
+     thousands of CSS pixels tall and wide) stretched the hero far beyond the 1920px frame and its text.
+     1200px is taller than any normal screen, and 1920 x 1200 matches the painting's 16:10 proportions. */
+  --hero-max: 1200px;
   --page-pad: max(clamp(1.25rem, 0.5rem + 3.5vw, 3rem), env(safe-area-inset-left), env(safe-area-inset-right));
   --container-max: 1440px;
   --container-wide: 100%;
@@ -545,7 +549,7 @@ a {
 }
 .hero {
   isolation: isolate;
-  min-height: 100svh;
+  min-height: min(100svh, var(--hero-max));
   padding: 7rem 0 var(--space-8);
   text-align: left;
   background: #fff;
@@ -632,7 +636,7 @@ a {
   width: 100%;
   max-width: calc(var(--container-max) + 2 * var(--page-pad));
   padding-inline: var(--page-pad);
-  min-height: calc(100svh - 7rem - var(--space-8));
+  min-height: calc(min(100svh, var(--hero-max)) - 7rem - var(--space-8));
   justify-content: center;
   align-items: flex-start;
   gap: var(--space-5);
@@ -698,7 +702,7 @@ a {
 }
 @media (width>=48em) {
   .hero {
-    min-height: max(100svh, 50vw + 100px);
+    min-height: min(max(100svh, 50vw + 100px), var(--hero-max));
   }
 }
 .hero__hand {

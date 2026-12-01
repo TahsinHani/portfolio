@@ -1591,9 +1591,7 @@ a {
 
 /* Mobile (below 640px): every title is 32px (owner's choice, 2026-12-01). Desktop and tablet keep their own sizes. */
 @media (width<40em) {
-  .hero__title,
   .section-head h2,
-  .work__intro h2,
   .cpanel__title,
   .cs__title,
   .cs__h {

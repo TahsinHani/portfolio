@@ -3002,9 +3002,7 @@ a {
   .hero__title,
   .section-head h2,
   .work__intro h2,
-  .cpanel__title,
-  .cs__title,
-  .cs__h {
+  .cpanel__title {
     font-size: 2rem;
   }
 }

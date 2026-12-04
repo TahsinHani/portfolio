@@ -2,7 +2,7 @@
 
 Audit of the portfolio as it exists on `main`, last audited **2026-11-20** (HEAD `3f476aa`, working tree clean). This file records what is in the repo. Anything that could not be verified from the repo is listed under "Unverified" at the end.
 
-Related files: [CLAUDE.md](CLAUDE.md) (rules and commands), [TASK_TRACKER.md](TASK_TRACKER.md) (status), [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) (tokens and styles), [HIDDEN-FEATURES.md](HIDDEN-FEATURES.md) (easter-egg plan), [README.md](README.md) (editing how-to).
+Related files: [CLAUDE.md](../CLAUDE.md) (rules and commands), [TASK_TRACKER.md](TASK_TRACKER.md) (status), [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) (tokens and styles), [HIDDEN-FEATURES.md](HIDDEN-FEATURES.md) (easter-egg plan), [README.md](../README.md) (editing how-to).
 
 ## 1. What this is
 
@@ -14,7 +14,7 @@ A personal portfolio site for **Tahsin**, a UI/UX designer (site name and copy c
 |---|---|
 | Generator | Eleventy (`@11ty/eleventy` ^3.1.8, only dependency), ESM (`"type": "module"`) |
 | Templates | Nunjucks (`.njk` only; `templateFormats: ["njk"]`) |
-| CSS / JS | Hand-written plain files in `src/assets/`, no bundler, no framework, no npm runtime deps |
+| CSS / JS | Hand-written plain files in `src/styles/` and `src/assets/js/`, no bundler, no framework, no npm runtime deps |
 | Fonts | Self-hosted woff2 in `src/assets/fonts/` (Outfit, Urbanist, Satisfy) |
 | Images | `.webp` in `src/assets/images/` |
 | Scripts | `npm start` (`eleventy --serve`, port 8080), `npm run build` (writes `_site/`) |
@@ -85,7 +85,7 @@ All 15 files use the same story template. The audit counted these from front mat
 - Every `moreWork` slug points to an existing case study.
 - `order` values 1 to 15 are unique (the card eyebrow "Case study NN" comes from `order`).
 
-## 6. JavaScript features (`src/assets/js/`)
+## 6. JavaScript features (`src/assets/js/{shared,home,case-study}/`)
 
 Each file is a self-contained IIFE, loaded with `<script defer>` from the partial that renders the feature (exception: `scroll-reset.js` loads in `<head>`). Descriptions come from each file's header comment.
 
@@ -112,7 +112,7 @@ Conventions seen in the code: IIFEs, no dependencies, `prefers-reduced-motion` c
 ## 7. Key technical decisions (from CLAUDE.md, README, config comments and commit history)
 
 - **Relative links through the `rel` filter.** All internal links and asset paths are site-root paths piped through `rel`, so the site works on a Pages subpath, a custom domain and from disk (`file://`). Links go to `.../index.html`, never a bare directory. Macros that build links are imported `with context`.
-- **Two independent stylesheets.** `home.css` and `work.css` are each self-contained and repeat the fonts, tokens and shared components. A shared change must be made in both. `story.css` builds on `work.css` tokens.
+- **Two independent stylesheets**, joined at build time from `src/styles/`. `home.css` and `work.css` are each self-contained and repeat the fonts, tokens and shared components. A shared change must be made in both. `story.css` builds on `work.css` tokens.
 - **No bundler.** Plain CSS/JS served as written.
 - **GitHub Pages source must be "GitHub Actions"**, not "Deploy from a branch", or Jekyll fails on the raw templates (`Unknown tag 'from'`).
 - **One case-study template** with `akij-insaf.njk` as the reference. Sections that have no real content are left out rather than invented.

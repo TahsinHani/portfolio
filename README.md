@@ -37,9 +37,17 @@ src/
     partials/               Header, footer, floating button, and the homepage sections in home/
     components/             Reusable pieces: button, icons, project card, writing card
     svg/                    Large decorative SVGs
-  assets/                   CSS, JS, fonts and images, copied to the output as-is
+  styles/
+    bundles.js              Which parts make up home.css and work.css, in cascade order
+    shared/ home/ work/     The parts: used by both sheets, the homepage only, or the work pages only
+    standalone/             Stylesheets copied as they are
+  assets/
+    js/                     One script per feature: shared/, home/, case-study/
+    fonts/ images/          Copied to the output as-is
   resume/                   The resume PDF (path set by "resume" in site.json)
 ```
+
+Project notes (context, task tracker, design system, planned features) are in `docs/`.
 
 ## Common edits
 

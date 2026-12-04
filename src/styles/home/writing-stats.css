@@ -1,0 +1,39 @@
+
+.wpost__foot {
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 32px;
+  display: flex;
+}
+.wpost__foot .wpost__read {
+  margin: 0;
+}
+.wpost__stats {
+  color: var(--color-ink-secondary);
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1;
+  list-style: none;
+  display: flex;
+}
+.wpost__stats li {
+  align-items: center;
+  gap: 6px;
+  display: inline-flex;
+}
+.wpost__stats svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 18px;
+  height: 18px;
+  flex: none;
+}

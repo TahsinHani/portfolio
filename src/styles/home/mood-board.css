@@ -1,0 +1,222 @@
+.mood {
+  aspect-ratio: 432/535;
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+  position: relative;
+  container-type: inline-size;
+}
+.mood__card {
+  --r: 0deg;
+  --s: 1;
+  transform: rotate(var(--r)) scale(var(--s));
+  transition:
+    transform 0.42s var(--ease),
+    box-shadow 0.42s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+  background: #f4f7f9;
+  outline: none;
+  margin: 0;
+  position: absolute;
+  box-shadow:
+    0 0 0 1px #2121210d,
+    var(--shadow);
+}
+.mood__card:hover,
+.mood__card:focus-visible,
+.mood__card.is-front {
+  --r: 0deg;
+  --s: 1.04;
+  z-index: 10;
+  box-shadow:
+    0 0 0 1px #2121210d,
+    var(--shadow);
+}
+.mood__card:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--color-accent),
+    var(--shadow);
+}
+.mood__polaroid {
+  width: 52cqw;
+  padding: 3cqw 3cqw 12cqw;
+}
+.mood__polaroid img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.mood__card[data-i="0"] {
+  --r: -3deg;
+  z-index: 2;
+  top: 9cqw;
+  left: 3cqw;
+}
+.mood__card[data-i="1"] {
+  --r: 4deg;
+  z-index: 3;
+  top: 53cqw;
+  left: 44cqw;
+}
+.mood__quote {
+  font-family: var(--font-hand);
+  color: var(--color-ink);
+  text-align: center;
+  pointer-events: none;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.35;
+  text-wrap: balance;
+  position: absolute;
+}
+.mood__quote--top {
+  width: 36cqw;
+  top: 14cqw;
+  right: 4cqw;
+  transform: rotate(-3deg);
+}
+.mood__quote--bottom {
+  width: 38cqw; /* fits "Now designing. Still learning." on one line at 18px; centre unchanged */
+  top: 76cqw;
+  left: 2cqw;
+  transform: rotate(-3deg);
+}
+.mood__tape {
+  z-index: 5;
+  pointer-events: none;
+  background: #cdbea5bf;
+  position: absolute;
+  box-shadow: 0 1px 2px #0000001f;
+}
+.mood__tape--a {
+  width: 17cqw;
+  height: 7cqw;
+  top: -5cqw;
+  left: 9cqw;
+  transform: rotate(-12deg);
+}
+.mood__tape--b {
+  width: 18cqw;
+  height: 6.5cqw;
+  top: -4cqw;
+  right: 6cqw;
+  transform: rotate(8deg);
+}
+/* Stacked until scrolled to. mood-board.js adds .mood--animate and plays these forwards (deal the photos out)
+   or backwards (stack them again). Each animation starts at the stacked look and ends at the layout above;
+   once it has finished it no longer applies, so the rules above (and hover) take over again.
+   Offsets are from each item's place in the layout. Stacked: the baby photo on top of the other photo, with
+   "Curious from the beginning…" written under them. On the way out the lower photo slides out from underneath
+   (downwards, clear of the baby photo, which is when it moves above it) and then up onto the baby photo's corner. */
+.mood--animate .mood__card[data-i="0"] {
+  animation: mood-deal-top 1.3s linear backwards paused;
+}
+.mood--animate .mood__card[data-i="1"] {
+  animation: mood-deal-under 1.3s linear backwards paused;
+}
+.mood--animate .mood__quote--top {
+  animation: mood-caption 1.3s linear backwards paused;
+}
+.mood--animate .mood__quote--bottom {
+  animation: mood-quote-in 1.3s linear backwards paused;
+}
+@keyframes mood-deal-top {
+  0% {
+    translate: 21cqw 15cqw;
+    rotate: 1deg;
+    z-index: 11;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+  }
+  /* Order flips here, while the two photos don't touch (about 0.6s in). */
+  46% {
+    z-index: 11;
+  }
+  46.5% {
+    z-index: 2;
+  }
+  48% {
+    translate: 0 -1.5cqw;
+    rotate: -1.5deg;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+    z-index: 2;
+  }
+}
+@keyframes mood-deal-under {
+  0% {
+    translate: -17.5cqw -26.5cqw;
+    rotate: 4.5deg;
+    scale: 1;
+    box-shadow:
+      0 0 0 1px #2121210d,
+      var(--shadow);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  48% {
+    translate: -4cqw 17cqw;
+    rotate: -2deg;
+    scale: 1.03;
+    box-shadow:
+      0 0 0 1px #2121210d,
+      var(--shadow);
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1;
+    box-shadow:
+      0 0 0 1px #2121210d,
+      var(--shadow);
+  }
+}
+/* The caption fades out from under the stack and is written in again at its place beside the baby photo. */
+@keyframes mood-caption {
+  0% {
+    translate: -28cqw 80cqw;
+    rotate: 1deg;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  15% {
+    translate: -28cqw 82cqw;
+    rotate: 1deg;
+    opacity: 0;
+  }
+  70% {
+    translate: 0 1.5cqw;
+    rotate: 0deg;
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+    opacity: 1;
+  }
+}
+@keyframes mood-quote-in {
+  0%,
+  75% {
+    translate: 0 1.5cqw;
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  100% {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mood__card {
+    transition: none;
+  }
+}

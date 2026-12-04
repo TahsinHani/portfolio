@@ -1,0 +1,55 @@
+:root {
+  --color-ink: #212121;
+  --color-ink-secondary: #282828cc;
+  --color-bg: #fff;
+  --color-surface: #fff;
+  --color-surface-sunken: #f0f0f0;
+  --color-surface-tint: #f4f5fa; /* cool tinted surface for content cards */
+  --color-line: #e0e0e0;
+  --color-on-ink: #fff;
+  --color-ink-hover: color-mix(in srgb, var(--color-ink) 91%, #fff);
+  --font-title: "Outfit", var(--font-display);
+  --font-hand: "Satisfy", cursive;
+  --font-display: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-text: "Urbanist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --text-title: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+  --text-section: clamp(1.875rem, 1.3rem + 2.2vw, 3rem);
+  --text-card: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
+  --text-sub: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --text-body-lg: 1.125rem;
+  --text-body: 1.125rem;
+  --text-meta: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  /* Mobile and tablet: fluid page margin (~21px at 375, ~35px at 768), never inside a notch or rounded corner */
+  --margin: max(clamp(1.25rem, 0.5rem + 3.5vw, 2rem), env(safe-area-inset-left), env(safe-area-inset-right));
+  --radius-sm: 8px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --border-hairline: 1px solid var(--color-line);
+  --shadow: 0 4px 12px #0000000a; /* Y 4, blur 12, #000000 at 4% */
+  --frame: 1920px;
+  --page-pad: max(clamp(1.25rem, 0.5rem + 3.5vw, 3rem), env(safe-area-inset-left), env(safe-area-inset-right));
+  --container-max: 1440px;
+  --container-wide: 100%;
+  --container-text: 42.5rem;
+  --btn-height: 3rem;
+  --btn-height-compact: 2.5rem;
+  --btn-line: 1.25rem;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 0.15s;
+  --dur: 0.3s;
+}
+@media (width>=64em) {
+  :root {
+    --margin: 2rem;
+    --page-pad: 3rem;
+  }
+}

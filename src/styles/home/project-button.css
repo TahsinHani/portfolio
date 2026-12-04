@@ -1,0 +1,8 @@
+/* the project button sits one gap above "Say hello", on a solid fill so the page doesn't show through */
+.float-cta--project {
+  bottom: calc(max(var(--space-4), env(safe-area-inset-bottom)) + var(--btn-height-compact) + var(--space-3));
+}
+.float-cta--project .btn {
+  --_bg: var(--color-surface);
+  --_bg-hover: var(--color-surface-sunken);
+}

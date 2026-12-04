@@ -1,0 +1,22 @@
+
+/* Mobile (below 640px): every title is 32px (owner's choice, 2026-12-01). Desktop and tablet keep their own sizes. */
+@media (width<40em) {
+  .hero__title,
+  .section-head h2,
+  .work__intro h2,
+  .cpanel__title {
+    font-size: 2rem;
+  }
+}
+
+/* Mobile (below 640px): the email address and the resume file name have no spaces, so let them break
+   instead of pushing the contact columns past the card's edge. */
+@media (width<40em) {
+  .cpanel__cols > * {
+    min-width: 0;
+  }
+  .cpanel__mail-text,
+  .cpanel__dl span:first-child {
+    overflow-wrap: anywhere;
+  }
+}

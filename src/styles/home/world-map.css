@@ -1,0 +1,195 @@
+.connect__head {
+  text-align: center;
+}
+.map {
+  aspect-ratio: var(--ar);
+  width: 100%;
+  max-width: var(--container-wide);
+  margin: var(--space-6) auto 0;
+  position: relative;
+}
+.map svg {
+  width: 100%;
+  height: 100%;
+}
+.map path {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-opacity: 0.28;
+  stroke-width: 4.2px;
+  stroke-linecap: round;
+}
+.map__pin {
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+.map__dot {
+  background: var(--color-ink);
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  box-shadow: 0 0 0 4px #21212124;
+}
+.map__pill {
+  white-space: nowrap;
+  background: var(--color-ink);
+  height: 28px;
+  color: var(--color-on-ink);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  align-items: center;
+  padding-inline: 12px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  display: inline-flex;
+  position: absolute;
+}
+.map__pin[data-at="r"] .map__pill {
+  top: -14px;
+  left: 12px;
+}
+.map__pin[data-at="bl"] .map__pill {
+  top: 10px;
+  right: 8px;
+}
+.map__pin[data-at="tl"] .map__pill {
+  bottom: 10px;
+  right: 8px;
+}
+.map__pin[data-at="b"] .map__pill {
+  top: 12px;
+  left: 0;
+  transform: translate(-50%);
+}
+.map__pin[data-at="c"] .map__pill {
+  top: -40px;
+  left: 0;
+  transform: translate(-50%);
+}
+@media (width<40em) {
+  .map__pill {
+    height: 22px;
+    padding-inline: 8px;
+    font-size: 0.6875rem;
+  }
+  .map__dot {
+    width: 7px;
+    height: 7px;
+    top: -3.5px;
+    left: -3.5px;
+  }
+  .map__pin[data-at="r"] .map__pill {
+    top: -11px;
+    left: 8px;
+  }
+}
+/* Pin button: a zero-size anchor at the pin point; the dot and pill hang off it as before. */
+.map__hit {
+  appearance: none;
+  background: none;
+  border: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.map__hit:focus-visible {
+  outline: none;
+}
+.map__hit:focus-visible .map__pill {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+/* Bigger hit area round the dot, so moving between dot and pill keeps the hover. */
+.map__dot:before {
+  content: "";
+  border-radius: 50%;
+  position: absolute;
+  inset: -9px;
+}
+.map__dot {
+  transition: box-shadow var(--dur-fast) var(--ease);
+}
+.map__hit[aria-expanded="true"] .map__dot {
+  box-shadow: 0 0 0 7px #21212124;
+}
+
+/* Client logos on a half circle round the country (its dot and label), shown on hover, focus or tap.
+   map-clients.js measures the label and sets each logo's --x/--y (its centre, from the pin) on the
+   tightest half circle that keeps the 50px tiles apart and off the label, plus --cx/--cy on the list
+   (the label centre), where the logos grow out from. */
+.map__fan {
+  --tile: 50px;
+  z-index: 2;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear var(--dur);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.map__hit[aria-expanded="true"] + .map__fan {
+  visibility: visible;
+  transition-delay: 0s;
+}
+.map__logo {
+  width: var(--tile);
+  height: var(--tile);
+  top: calc(var(--tile) / -2);
+  left: calc(var(--tile) / -2);
+  color: var(--color-ink-secondary);
+  font-family: var(--font-display);
+  background: #fff;
+  border: 1px solid #2121211a;
+  border-radius: 8px;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: grid;
+  position: absolute;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  translate: var(--cx, 0px) var(--cy, 0px);
+  opacity: 0;
+  scale: 0.4;
+  transition:
+    translate var(--dur) var(--ease),
+    scale var(--dur) var(--ease),
+    opacity var(--dur-fast) linear;
+}
+/* The padding keeps logo marks off the tile edge; set it to 0 for logos that are full-bleed squares. */
+.map__logo:has(img) {
+  padding: 8px;
+}
+.map__logo img {
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+}
+.map__hit[aria-expanded="true"] + .map__fan .map__logo {
+  translate: var(--x, 0px) var(--y, 0px);
+  opacity: 1;
+  scale: 1;
+  transition-delay: calc(var(--i) * 30ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .map__logo,
+  .map__hit[aria-expanded="true"] + .map__fan .map__logo {
+    translate: var(--x, 0px) var(--y, 0px);
+    scale: 1;
+    transition: opacity var(--dur-fast) linear;
+  }
+}

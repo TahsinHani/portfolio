@@ -1,8 +1,8 @@
 # DESIGN_SYSTEM.md
 
-The design system as implemented in `src/assets/css/` on 2026-11-20. Values below are copied from the stylesheets. If a value here disagrees with the CSS, the CSS wins; update this file.
+The design system as implemented in `src/styles/` on 2026-11-20. Values below are copied from the stylesheets. If a value here disagrees with the CSS, the CSS wins; update this file.
 
-`home.css` (2916 lines), `work.css` (1496) and `story.css` (542) are separate files. `home.css` and `work.css` each declare their own `:root` and `@font-face` rules, so a token change must be made in both. `story.css` adds only two tokens of its own and otherwise uses `work.css` tokens.
+`home.css` and `work.css` are built from the parts in `src/styles/` (order in `bundles.js`); `story.css` and the other standalone sheets are in `src/styles/standalone/`. Each main sheet has its own `:root`, so a token change must be made in `home/tokens.css` and `work/tokens.css`.
 
 Visual direction (from HIDDEN-FEATURES.md ground rules and the code): **paper, watercolour and handwriting**. Illustrated, painterly art, sticky notes, polaroids, tape, handwritten accents.
 

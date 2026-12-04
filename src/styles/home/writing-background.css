@@ -1,0 +1,33 @@
+.wpost {
+  isolation: isolate;
+  overflow: hidden;
+}
+.wpost__bg {
+  z-index: -1;
+  aspect-ratio: var(--ar);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+  pointer-events: none;
+  background-position: 100%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+}
+.wpost__bg:after {
+  content: "";
+  background: linear-gradient(90deg, #fff, #ffffffb3);
+  position: absolute;
+  inset: 0;
+}
+.wpost:hover .wpost__bg,
+.wpost:focus-within .wpost__bg {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wpost__bg {
+    transition: none;
+  }
+}

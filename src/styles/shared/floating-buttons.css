@@ -1,0 +1,51 @@
+.social-link {
+  color: #0f2f42;
+  width: 24px;
+  height: 24px;
+  transition: opacity var(--dur-fast) var(--ease);
+  display: inline-flex;
+}
+.social-link:hover {
+  opacity: 0.6;
+}
+.social-link svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+.float-cta {
+  z-index: 40;
+  right: max(var(--space-4), env(safe-area-inset-right));
+  bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  filter: drop-shadow(var(--shadow));
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform var(--dur) var(--ease),
+    opacity var(--dur) var(--ease),
+    visibility 0s linear var(--dur);
+  align-items: center;
+  display: flex;
+  position: fixed;
+  transform: translateY(140%);
+}
+.float-cta[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+  transform: translate(0);
+}
+.float-cta .btn__icon svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 100%;
+  height: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-cta {
+    transition: none;
+  }
+}

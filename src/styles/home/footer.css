@@ -1,0 +1,90 @@
+.footer {
+  padding-block: var(--space-5);
+  color: var(--color-ink-secondary);
+  font-size: var(--text-meta);
+}
+.finale {
+  isolation: isolate;
+  margin-top: clamp(120px, 10vw + 40px, 200px);
+  position: relative;
+  overflow: hidden;
+}
+@media (width>=64em) {
+  .finale {
+    margin-top: 200px;
+  }
+}
+.home .finale > .section {
+  margin-top: 0;
+}
+.finale__bg {
+  z-index: -2;
+  background-position: bottom;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: absolute;
+  inset: 0;
+}
+.finale__fade {
+  z-index: -1;
+  background: linear-gradient(#fff 0%, #ffffffb3 100%);
+  position: absolute;
+  inset: 0;
+}
+.footer__row {
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  display: flex;
+}
+.footer__row p {
+  color: #212121;
+  font-size: 16px;
+  font-weight: 500;
+}
+.footer__hint kbd,
+.footer__key {
+  font-family: var(--font-text);
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  margin-inline: 2px;
+  padding: 1px 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+/* "Back to top" after the hint, with a dot between them (the dot goes with the hint on touch screens) */
+.footer__dot {
+  margin-inline: 10px;
+  color: var(--color-ink-secondary);
+}
+.footer__top {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+.footer__top:hover,
+.footer__top:focus-visible {
+  text-decoration: underline;
+}
+/* the up-arrow key cap after "Back to top": same cap as the G, sized to the line */
+.footer__key {
+  display: inline-grid;
+  place-items: center;
+  margin-left: 8px;
+  padding: 3px 5px;
+  vertical-align: -3px;
+  line-height: 0;
+}
+.footer__key svg {
+  display: block;
+}
+/* Touch-only screens have no G key to press. */
+@media (hover: none) {
+  .footer__hint {
+    display: none;
+  }
+}

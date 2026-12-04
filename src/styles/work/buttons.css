@@ -1,0 +1,111 @@
+.btn {
+  --_h: var(--btn-height);
+  --_bg: transparent;
+  --_fg: var(--color-ink);
+  --_bd: transparent;
+  --_bg-hover: var(--_bg);
+  height: var(--_h);
+  min-width: 44px;
+  font-family: var(--font-title);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: var(--btn-line);
+  letter-spacing: 0;
+  color: var(--_fg);
+  background: var(--_bg);
+  border: 1px solid var(--_bd);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 24px;
+  text-decoration: none;
+  display: inline-flex;
+}
+.btn--compact {
+  --_h: var(--btn-height-compact);
+  padding-inline: 18px;
+}
+.btn--primary {
+  --_bg: var(--color-ink);
+  --_fg: var(--color-on-ink);
+  --_bd: var(--color-ink);
+  --_bg-hover: var(--color-ink-hover);
+}
+.btn--secondary {
+  --_bd: var(--color-ink);
+  --_bg-hover: #2121210f;
+}
+.btn:hover,
+.btn:focus-visible {
+  background: var(--_bg-hover);
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px #fff;
+}
+.btn__icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.btn__icon svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 100%;
+  height: 100%;
+}
+.btn__icon--trail {
+  transition: transform var(--dur-fast) var(--ease);
+}
+.btn:hover .btn__icon--trail {
+  transform: translate(3px);
+}
+.btn__label {
+  height: var(--btn-line);
+  display: block;
+  overflow: hidden;
+}
+.btn__roll {
+  transition: transform 0.15s var(--ease);
+  flex-direction: column;
+  display: flex;
+}
+.btn__roll > span {
+  height: var(--btn-line);
+  display: block;
+}
+.btn:hover .btn__roll,
+.btn:focus-visible .btn__roll {
+  transform: translateY(calc(-1 * var(--btn-line)));
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn__roll,
+  .btn__icon--trail {
+    transition: none;
+  }
+  .btn:hover .btn__roll,
+  .btn:focus-visible .btn__roll,
+  .btn:hover .btn__icon--trail,
+  .btn:active {
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  .btn {
+    border-color: buttontext;
+  }
+}

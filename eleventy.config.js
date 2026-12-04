@@ -1,11 +1,27 @@
 // Eleventy builds the plain-HTML site from the templates in src/ into _site/.
 // Docs: https://www.11ty.dev/docs/
 
-import { readdirSync, readFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import bundles from "./src/styles/bundles.js";
 
 export default function (eleventyConfig) {
-  // Copy CSS, JS, fonts and images to the output as-is.
+  // Copy JS, fonts and images to the output as-is.
   eleventyConfig.addPassthroughCopy("src/assets");
+  // Standalone stylesheets are copied as they are.
+  eleventyConfig.addPassthroughCopy({ "src/styles/standalone": "assets/css" });
+
+  // home.css and work.css are joined from the parts listed in src/styles/bundles.js.
+  // (Changes to bundles.js itself need a restart of `npm start`.)
+  eleventyConfig.addWatchTarget("src/styles/");
+  eleventyConfig.on("eleventy.before", ({ directories }) => {
+    const outDir = `${directories.output}assets/css`;
+    mkdirSync(outDir, { recursive: true });
+    for (const [name, parts] of Object.entries(bundles)) {
+      const css = parts.map((part) => readFileSync(`src/styles/${part}.css`, "utf8").replace(/\r\n/g, "\n"));
+      writeFileSync(`${outDir}/${name}.css`, css.join(""));
+    }
+  });
+
   // Put the resume PDF in src/resume/ (linked from site.json → "resume").
   eleventyConfig.addPassthroughCopy("src/resume");
 

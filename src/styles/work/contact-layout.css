@@ -1,0 +1,74 @@
+#connect.section {
+  padding-bottom: 36px;
+}
+.cpanel {
+  background: #fff;
+  border-color: #2121211a;
+  box-shadow: var(--shadow);
+}
+.cpanel__label {
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+.cpanel__mail {
+  font-size: 16px;
+}
+/* The email address is underlined like "Download Resume", so it reads as a link. */
+.cpanel__mail-text,
+.cpanel__dl span:first-child {
+  text-underline-offset: 4px;
+  text-decoration: underline 1px;
+}
+.cpanel__mail:hover,
+.cpanel__dl:hover {
+  text-decoration: none;
+}
+.cpanel__social {
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+}
+.cpanel__cols .cpanel__mail,
+.cpanel__social {
+  min-height: 24px;
+}
+.cpanel {
+  padding: 32px;
+}
+@media (width>=48em) {
+  .cpanel {
+    padding: 32px;
+  }
+}
+@media (width>=48em) {
+  .cpanel {
+    padding: 32px;
+  }
+}
+.cpanel__label {
+  margin-bottom: 8px;
+}
+.cpanel__mail,
+.cpanel__social {
+  min-height: 24px;
+}
+/* Contact card padding: 16px on phones, 48px from 640px up */
+.cpanel,
+.cpanel:where(*) {
+  padding: 16px;
+}
+@media (width>=40em) {
+  .cpanel {
+    padding: 48px;
+  }
+}
+.cpanel__label {
+  font-size: 16px;
+}
+.cpanel {
+  position: relative;
+}

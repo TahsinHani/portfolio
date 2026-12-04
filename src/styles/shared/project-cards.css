@@ -1,0 +1,214 @@
+/*
+  Project card (homepage, All work, "More work"), from the Figma card (Mockups, node 17:625).
+  Narrow cards: text above the image. Cards 600px wide or more (measured on the card's list item, so
+  two cards side by side on a laptop still stack when they are narrow): a 262px text column, a 336px
+  divider line and a 362px image, 16px either side of the line, inside 24px of padding. The line takes
+  no width of its own (as in the Figma card), so the content is 262 + 16 + 16 + 362 = 656px and the
+  card 704px: exactly half of the 1440px container less the 32px gap between cards. Narrower cards
+  keep the 262px text column and give up image width; wider ones never grow past 704px. The text column puts the header, title,
+  description and client at the top and "Read case study" at the bottom.
+*/
+.card {
+  gap: var(--space-5);
+  height: 100%;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+  transition: transform var(--dur) var(--ease);
+  border-radius: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 24px;
+  display: grid;
+  position: relative;
+}
+.card:hover,
+.card:focus-within {
+  transform: translateY(-6px);
+}
+.card__text {
+  gap: 24px;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+}
+.card__lead {
+  gap: 24px;
+  flex-direction: column;
+  display: flex;
+}
+/* Header: "CASE STUDY 02" top left, the client mark (36px square) top right */
+.card__top {
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+  display: flex;
+}
+.card__eyebrow {
+  font-family: var(--font-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-secondary);
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.card__mark {
+  border: 0.75px solid var(--color-line);
+  width: 36px;
+  height: 36px;
+  font-family: var(--font-title);
+  letter-spacing: 0.04em;
+  color: var(--color-ink-secondary);
+  background: var(--color-surface-sunken);
+  border-radius: 4.5px;
+  flex: none;
+  place-items: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  display: grid;
+}
+/* A logo in the tile: 24px, kept whole (contain), centred */
+.card__mark img {
+  object-fit: contain;
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+/* Title, description and client: 12px under the title, 24px above the client */
+.card__body {
+  gap: 12px;
+  flex-direction: column;
+  display: flex;
+}
+.card__title {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.card__desc {
+  font-family: var(--font-text);
+  color: var(--color-ink-secondary);
+  max-width: 238px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+/* 24px from the description to the client line (the body's 12px gap plus 12px) */
+.card__client {
+  font-family: var(--font-text);
+  color: var(--color-ink);
+  margin: 12px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+/* "Read case study ↗": an underlined text link in the accent ink; the whole card is its click area */
+.card__cta {
+  justify-content: flex-start;
+  display: flex;
+}
+.card__btn {
+  gap: 4px;
+  color: #36416d;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-family: var(--font-title);
+  white-space: nowrap;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.37;
+  text-decoration: none;
+  display: inline-flex;
+  /* At least 24px tall to click (WCAG 2.5.8); the negative margin keeps the card layout unchanged. */
+  min-height: 24px;
+  padding-block: 4px;
+  margin-block: -4px;
+}
+.card__btn-label {
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+}
+.card__btn svg {
+  fill: none;
+  stroke: currentColor;
+  width: 16px;
+  height: 16px;
+  transition: transform var(--dur) var(--ease);
+  flex: none;
+}
+.card:hover .card__btn svg {
+  transform: translate(2px, -2px);
+}
+.card__btn:after {
+  content: "";
+  border-radius: 8px;
+  position: absolute;
+  inset: 0;
+}
+.card__btn:focus-visible {
+  outline: none;
+}
+.card:has(.card__btn:focus-visible) {
+  outline: 3px solid var(--color-ink);
+  outline-offset: -8px;
+}
+/* Divider between the text and the image: a 336px hairline, centred (wide cards only) */
+.card__rule {
+  display: none;
+}
+.card__media {
+  background: var(--color-surface-sunken);
+  aspect-ratio: 4/3;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.card__media img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+:has(> .card) {
+  container: card / inline-size;
+}
+@container card (width >= 600px) {
+  .card {
+    grid-template-columns: 262px 0 minmax(0, 362px);
+    gap: 16px;
+    max-width: 704px;
+    min-height: 384px;
+  }
+  .card__rule {
+    width: 1px;
+    margin-left: -0.5px;
+    background: var(--color-line);
+    height: min(336px, 100%);
+    align-self: center;
+    display: block;
+  }
+  .card__media {
+    aspect-ratio: auto;
+    align-self: stretch;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card__btn svg {
+    transition: none;
+  }
+  .card:hover,
+  .card:focus-within,
+  .card:hover .card__btn svg {
+    transform: none;
+  }
+}

@@ -1,6 +1,6 @@
 {#-
   Homepage "Skills" (data: src/_data/skills.json, icons: src/_includes/svg/skills/, styles: skills.css + skill-icons.css,
-  behaviour: assets/js/skills.js).
+  behaviour: assets/js/home/skills.js).
 
   A centred headline with 12 tilted tiles floating around it, inside two dashed frames. Each tile holds an animated
   icon and a label pill. Hover, focus or tap a tile and the text under the headline switches to that skill.
@@ -49,5 +49,5 @@
       {%- endfor %}
     </ul>
   </div>
-  <script defer src="{{ '/assets/js/skills.js' | rel }}"></script>
+  <script defer src="{{ '/assets/js/home/skills.js' | rel }}"></script>
 </section>

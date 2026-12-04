@@ -1,4 +1,4 @@
-/* ===== Skills section (partials/home/skills.njk, data/skills.json, js/skills.js) =====
+/* ===== Skills section (partials/home/skills.njk, data/skills.json, js/home/skills.js) =====
    Tilted tiles float around a centred headline inside two dashed frames, laid out on a 1440 x 791 stage (positions
    in percent, so the whole composition scales with the width). Each tile holds an inline-SVG icon in the sticky-note
    ink / blue / tape colours. Icon animations only run for the tile that is hovered, focused or tapped (and the one

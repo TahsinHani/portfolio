@@ -1,0 +1,197 @@
+/* Contact card: the watercolor window with the "Artistic Creations: Coming Soon" note beside it and the
+   hand-drawn arrow rising from the window's lower right up to "Coming Soon".
+   From 1200px the group takes the third column, on the same grid and gap as .cpanel__cols below, so it
+   lines up with "I know you want to follow". Narrower, it sits under the text.
+   The group is drawn at 240px window + 16px gap + note (~420px in all) and every size in it is a multiple
+   of --u: 1px when there is room, less when its box is narrower (phones, small laptops), so the window,
+   note and arrow shrink together and the arrow keeps pointing at the words. The note never drops below 14px. */
+.cpanel__aside {
+  --u: min(1px, 100cqw / 420);
+  container-type: inline-size;
+  align-items: center;
+  gap: calc(16 * var(--u));
+  margin-top: var(--space-5);
+  display: flex;
+}
+.cpanel__art {
+  flex: 0 1 calc(240 * var(--u)); /* gives way a little on the smallest phones, where the note sits at 14px */
+  min-width: 0;
+  display: block;
+}
+.cpanel__soon {
+  flex: none;
+  flex-direction: column;
+  gap: calc(2 * var(--u));
+  margin: 0;
+  padding-bottom: calc(56 * var(--u)); /* keeps the two lines where they sit beside the window */
+  color: var(--color-ink);
+  font-size: max(14px, 18 * var(--u));
+  line-height: 1.4;
+  display: flex;
+  position: relative;
+}
+.cpanel__soon-kicker {
+  font-family: var(--font-hand);
+}
+.cpanel__soon-label {
+  font-family: var(--font-text);
+}
+.cpanel__arrow {
+  width: calc(60 * var(--u)); /* long side; height follows the artwork (~55px) */
+  height: auto;
+  aspect-ratio: 382.8 / 354;
+  position: absolute;
+  /* Diagonal from the window up to "Coming Soon": tail ~43px left of the text and ~64px below it,
+     head tip ~10px right of the text's start, just under the line. */
+  top: calc(100% - 43.4 * var(--u));
+  left: calc(-42.7 * var(--u));
+}
+@media (width>=75em) {
+  .cpanel__intro {
+    gap: var(--space-5);
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    display: grid;
+  }
+  .cpanel__text {
+    grid-column: span 2;
+  }
+  .cpanel__aside {
+    margin-top: 0;
+  }
+}
+/* The window's layers (see connect.njk) all fill the same square and are opaque on the card's white.
+   Each shutter turns on its hinge: transform-origin is the hinge edge and the shutter's bottom, as a share
+   of the 240px square. Closed = turned 180deg over the glass and stretched to meet in the middle. */
+.cwin {
+  aspect-ratio: 1;
+  perspective: 600px;
+  perspective-origin: 44.7% 50%; /* the window's centre line */
+  position: relative;
+}
+.cwin > img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.cwin__shutter-l {
+  transform-origin: 26.67% 74.95%;
+}
+.cwin__shutter-r {
+  transform-origin: 62.88% 75.56%;
+}
+/* contact-window.js adds .cpanel--animate (closed) and toggles .is-open as the card comes into view.
+   Opening: shutters swing out (right one a beat later), the painting fades in once they're back against
+   the wall, and the arrow draws out from the window to "Coming Soon", head last.
+   Closing: the arrow goes back in first, then the painting gives way to the layers and the shutters swing shut.
+   Without JS, or with reduced motion, none of this applies and the open painting shows as it is. */
+.cpanel--animate .cwin__shutter-l {
+  transform: rotateY(180deg) scaleX(1.112);
+}
+.cpanel--animate .cwin__shutter-r {
+  transform: rotateY(-180deg) scale(1.185, 1.066);
+}
+.cpanel--animate :is(.cwin__shutter-l, .cwin__shutter-r) {
+  transition: transform 0.8s cubic-bezier(0.55, 0, 0.35, 1) 0.4s;
+}
+.cpanel--animate .cwin__painting {
+  opacity: 0;
+  transition: opacity 0.15s linear;
+}
+.cpanel--animate.is-open .cwin__shutter-l {
+  transform: rotateY(0deg) scaleX(1);
+  transition-delay: 0s;
+}
+.cpanel--animate.is-open .cwin__shutter-r {
+  transform: rotateY(0deg) scale(1, 1);
+  transition-delay: 0.08s;
+}
+.cpanel--animate.is-open .cwin__painting {
+  opacity: 1;
+  transition: opacity 0.3s linear 0.9s;
+}
+.cpanel--animate .cpanel__arrow-draw {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.4s cubic-bezier(0.5, 0, 0.75, 0) 0.1s;
+}
+.cpanel--animate .cpanel__arrow-draw--head {
+  transition-duration: 0.12s;
+  transition-delay: 0s;
+}
+.cpanel--animate .cpanel__arrow-flicks {
+  opacity: 0;
+  transition: opacity 0.15s linear;
+}
+.cpanel--animate.is-open .cpanel__arrow-draw {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.7s cubic-bezier(0.3, 0.1, 0.3, 1) 0.75s;
+}
+.cpanel--animate.is-open .cpanel__arrow-draw--head {
+  transition-duration: 0.2s;
+  transition-delay: 1.4s;
+}
+.cpanel--animate.is-open .cpanel__arrow-flicks {
+  opacity: 1;
+  transition: opacity 0.3s linear 1.4s;
+}
+/* The arrow waits inside the closed window: shrunk to the centre of the glass and hidden.
+   contact-window.js sets --arrow-x/--arrow-y to the distance from the arrow's resting place to that centre.
+   Opening: once the shutters are back, it flies out of the window to "Coming Soon", growing and drawing as it goes.
+   Closing: it flies back in before the shutters shut. */
+.cpanel--animate .cpanel__arrow {
+  transform-origin: 50% 50%;
+  transform: translate(var(--arrow-x, 0px), var(--arrow-y, 0px)) scale(0.25);
+  opacity: 0;
+  transition:
+    transform 0.45s cubic-bezier(0.5, 0, 0.75, 0),
+    opacity 0.15s linear 0.3s;
+}
+.cpanel--animate.is-open .cpanel__arrow {
+  transform: translate(0, 0) scale(1);
+  opacity: 1;
+  transition:
+    transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.1) 0.75s,
+    opacity 0.15s linear 0.75s;
+}
+/* First paint after the script runs: jump straight to the closed state, no transition. */
+.cpanel--still :is(.cwin > img, .cpanel__arrow, .cpanel__arrow-draw, .cpanel__arrow-flicks) {
+  transition: none !important;
+}
+/* Once the arrow has finished pointing at "Coming Soon" (head drawn at 1.6s), the social icons come alive in
+   two beats, left to right (--i is each icon's position, set in contact-card.njk):
+   1. a soft pop: each icon slowly swells and eases back, 0.14s after the one before;
+   2. then one smooth sine wave runs through the row: each icon rises, dips a little below its line and settles.
+   Both play once each time the window opens; without JS or with reduced motion they never run.
+   The pop uses scale and the wave uses translate, so the two never fight. */
+.cpanel--animate.is-open .cpanel__social li {
+  animation:
+    cpanel-pop 0.8s cubic-bezier(0.37, 0, 0.63, 1) calc(1.65s + var(--i, 0) * 0.14s) both,
+    cpanel-wave 0.9s cubic-bezier(0.37, 0, 0.63, 1) calc(3.1s + var(--i, 0) * 0.09s) both;
+}
+@keyframes cpanel-pop {
+  0% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.2;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes cpanel-wave {
+  0% {
+    translate: 0 0;
+  }
+  35% {
+    translate: 0 -7px;
+  }
+  70% {
+    translate: 0 2.5px;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
